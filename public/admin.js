@@ -343,7 +343,7 @@ function render() {
     textField("當地緊急電話", emergency.local, function (v) { emergency.local = v; }, { max: 120, rows: 2 })
   );
 
-  const budgetCard = section("sec-budget", "費用", "呢頁唔估總數。狀態可以寫「待報價」或者「自費」。最多 12 項。");
+  const budgetCard = section("sec-budget", "費用", "團費可寫「HKD$6,000 暫定」。明細用「參考」或「自費」。最多 12 項。");
   budgetCard.append(textField("開場", content.budgetIntro, function (v) { content.budgetIntro = v; }, { max: 300, rows: 3 }));
   const budget = el("div");
   budgetCard.append(budget);
