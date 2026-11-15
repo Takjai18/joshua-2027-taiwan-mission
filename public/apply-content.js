@@ -265,6 +265,31 @@ function applyHeroTags(tags) {
   });
 }
 
+function applySignup(signup) {
+  if (!signup) return;
+  text("signup-heading", signup.heading);
+  text("signup-title", signup.title);
+  text("signup-note", signup.note);
+  text("signup-qr-caption", signup.qrCaption);
+  const button = document.getElementById("signup-button");
+  if (button) {
+    if (signup.button) button.textContent = signup.button;
+    if (signup.url) button.href = signup.url;
+  }
+  const url = document.getElementById("signup-url");
+  if (url && signup.url) {
+    url.href = signup.url;
+    url.textContent = signup.url;
+  }
+  const qr = document.getElementById("signup-qr");
+  if (qr) {
+    if (signup.qrSrc) qr.src = signup.qrSrc;
+    if (signup.qrAlt) qr.alt = signup.qrAlt;
+  }
+  const qrLink = document.getElementById("signup-qr-link");
+  if (qrLink && signup.url) qrLink.href = signup.url;
+}
+
 function applyFooter(footer) {
   text("footer-line1", footer.line1);
   text("footer-line3", footer.line3);
@@ -291,6 +316,7 @@ function renderSiteContent(content) {
   text("about-verse", about.verse);
   text("about-verse-ref", about.verseRef);
   text("about-note", about.note);
+  applySignup(content.signup);
   if (content.transport) {
     applyFlight("out", content.transport.outbound || {});
     applyFlight("in", content.transport.inbound || {});

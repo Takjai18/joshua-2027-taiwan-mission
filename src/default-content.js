@@ -19,6 +19,16 @@ export const DEFAULT_CONTENT = {
     verseRef: "約書亞記 1:9",
     note: "工場日程由中華福音使命團同當地聯絡人郭牧師最後編排。下面的航班、住宿同每日流程係隊伍籌備方向，確認後會更新這頁。",
   },
+  signup: {
+    heading: "✍️ 報名參加",
+    title: "基蔭青年台灣屏東石門訪宣之旅",
+    note: "掃描 QR Code，或按按鈕開啟報名表。",
+    button: "✍️ 填寫報名表",
+    url: "https://forms.gle/Uxf2gN9dJjGjvZMKA",
+    qrSrc: "/signup-form-qr.png",
+    qrAlt: "基蔭青年台灣屏東石門訪宣之旅報名表 QR Code",
+    qrCaption: "報名表 QR Code",
+  },
   transport: {
     outbound: {
       badge: "去程 · 暫定",
@@ -262,6 +272,11 @@ export function sanitizeContent(input) {
   const emergency = source.emergency || {};
   const footer = source.footer || {};
   const todos = source.todos || {};
+  const signup = source.signup || {};
+  const signupPath = (value, fallback) => {
+    const path = typeof value === "string" ? value.trim() : "";
+    return /^\/[A-Za-z0-9._-]+$/.test(path) ? path.slice(0, 120) : fallback;
+  };
   const flight = (value, fallback) => {
     const row = value && typeof value === "object" ? value : {};
     return {
@@ -311,6 +326,16 @@ export function sanitizeContent(input) {
       verse: clip(about.verse, 300),
       verseRef: clip(about.verseRef, 40),
       note: clip(about.note, 400),
+    },
+    signup: {
+      heading: clip(signup.heading, 40) || DEFAULT_CONTENT.signup.heading,
+      title: clip(signup.title, 80) || DEFAULT_CONTENT.signup.title,
+      note: clip(signup.note, 200) || DEFAULT_CONTENT.signup.note,
+      button: clip(signup.button, 40) || DEFAULT_CONTENT.signup.button,
+      url: httpsUrl(signup.url) || DEFAULT_CONTENT.signup.url,
+      qrSrc: signupPath(signup.qrSrc, DEFAULT_CONTENT.signup.qrSrc),
+      qrAlt: clip(signup.qrAlt, 80) || DEFAULT_CONTENT.signup.qrAlt,
+      qrCaption: clip(signup.qrCaption, 80) || DEFAULT_CONTENT.signup.qrCaption,
     },
     transport: {
       outbound: flight(transport.outbound, DEFAULT_CONTENT.transport.outbound),

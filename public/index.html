@@ -35,7 +35,7 @@
             line-height: 1.6;
         }
 
-        :root { --nav-offset: 6.75rem; }
+        :root { --nav-offset: 8.75rem; }
         @media (min-width: 640px) {
             :root { --nav-offset: 4.5rem; }
         }
@@ -193,12 +193,13 @@
         }
     </style>
 </head>
-<body class="pt-20 pb-10 px-4 md:px-8 max-w-3xl mx-auto">
+<body class="pt-32 sm:pt-20 pb-10 px-4 md:px-8 max-w-3xl mx-auto">
 
     <nav class="fixed top-0 left-0 w-full bg-[#FFFCF6]/95 backdrop-blur border-b z-50 px-4 py-3" style="border-bottom: 3px solid #3E3A39;">
         <div class="max-w-3xl mx-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <a href="#hero" class="font-bold text-lg whitespace-nowrap self-start sm:self-auto">⛪ 約書亞團</a>
-            <div class="flex justify-between sm:justify-start gap-1.5 sm:gap-2">
+            <div class="flex justify-between sm:justify-start flex-wrap gap-1.5 sm:gap-2">
+                <a href="#signup" class="pb-btn bg-[var(--green)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">報名</a>
                 <a href="#transport" class="pb-btn bg-[var(--blue)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">交通</a>
                 <a href="#itinerary" class="pb-btn bg-[var(--yellow)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">行程</a>
                 <a href="#prep" class="pb-btn bg-[var(--green)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">準備</a>
@@ -247,9 +248,32 @@
             <p id="countdown-note" class="text-sm font-bold mt-1">2027年3月26日 08:00 香港時間起飛（暫定）</p>
         </div>
 
-        <div>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+            <a href="#signup" class="pb-btn bg-[var(--green)] px-6 py-2 text-lg">✍️ 報名參加</a>
             <button type="button" onclick="sharePage()" class="pb-btn bg-[var(--pink)] px-6 py-2 text-lg">📤 一鍵分享此頁面</button>
-            <p id="share-msg" class="text-sm mt-2 font-bold hidden">連結已複製，可以貼給隊友了</p>
+        </div>
+        <p id="share-msg" class="text-sm mt-2 font-bold hidden">連結已複製，可以貼給隊友了</p>
+    </section>
+
+    <section id="signup" class="mb-12">
+        <h2 id="signup-heading" class="text-2xl font-extrabold mb-4">✍️ 報名參加</h2>
+        <div class="pb-card">
+            <h3 id="signup-title" class="text-xl font-bold mb-2">基蔭青年台灣屏東石門訪宣之旅</h3>
+            <p id="signup-note" class="text-sm mb-4">掃描 QR Code，或按按鈕開啟報名表。</p>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                <div class="flex-shrink-0 text-center">
+                    <a href="https://forms.gle/Uxf2gN9dJjGjvZMKA" target="_blank" rel="noopener noreferrer" id="signup-qr-link">
+                        <img id="signup-qr" src="/signup-form-qr.png" width="280" height="280" alt="基蔭青年台灣屏東石門訪宣之旅報名表 QR Code" class="mx-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 15px; padding: 0.5rem; width: 280px; height: 280px;">
+                    </a>
+                    <p id="signup-qr-caption" class="text-xs font-bold mt-2">報名表 QR Code</p>
+                </div>
+                <div class="text-center sm:text-left">
+                    <a id="signup-button" href="https://forms.gle/Uxf2gN9dJjGjvZMKA" target="_blank" rel="noopener noreferrer" class="pb-btn bg-[var(--green)] inline-block px-6 py-2 text-lg">✍️ 填寫報名表</a>
+                    <p class="text-sm font-bold mt-3">
+                        <a id="signup-url" class="font-bold underline break-all" href="https://forms.gle/Uxf2gN9dJjGjvZMKA" target="_blank" rel="noopener noreferrer">https://forms.gle/Uxf2gN9dJjGjvZMKA</a>
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 

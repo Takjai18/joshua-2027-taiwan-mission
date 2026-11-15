@@ -230,6 +230,18 @@ function render() {
     textField("備註", about.note, function (v) { about.note = v; }, { max: 400, rows: 3 })
   );
 
+  if (!content.signup) content.signup = {};
+  const signup = content.signup;
+  const signupCard = section("sec-signup", "報名", "報名表連結一定要係 https。公開頁會一併顯示 QR Code。");
+  signupCard.append(
+    textField("標題", signup.heading, function (v) { signup.heading = v; }, { max: 40 }),
+    textField("表格名稱", signup.title, function (v) { signup.title = v; }, { max: 80 }),
+    textField("說明", signup.note, function (v) { signup.note = v; }, { max: 200, rows: 2 }),
+    textField("按鈕文字", signup.button, function (v) { signup.button = v; }, { max: 40 }),
+    textField("報名表連結（https）", signup.url, function (v) { signup.url = v; }, { max: 500 }),
+    textField("QR 說明", signup.qrCaption, function (v) { signup.qrCaption = v; }, { max: 80 })
+  );
+
   const transportCard = section("sec-transport", "交通", "時間、地點留空的話，儲存後會用返原本航班。網頁唔會估機票價錢。");
   transportCard.append(el("h3", "font-extrabold mb-2", "去程"));
   const outbound = el("div");
