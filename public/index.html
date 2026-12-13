@@ -188,6 +188,63 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        .training-table-wrap {
+            overflow-x: auto;
+            max-inline-size: 100%;
+            container-type: inline-size;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: white;
+        }
+        .training-table-wrap:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+        }
+        .training-schedule-table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .training-schedule-table th,
+        .training-schedule-table td {
+            border-right: 1.5px solid var(--border-color);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 0.6rem 0.7rem;
+            vertical-align: top;
+            text-align: left;
+        }
+        .training-schedule-table tr > :last-child { border-right: 0; }
+        .training-schedule-table tbody tr:last-child > * { border-bottom: 0; }
+        .training-schedule-table thead th {
+            background-color: var(--yellow);
+            font-weight: 800;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .training-schedule-table thead th:first-child,
+        .training-schedule-table tbody th {
+            position: sticky;
+            inset-inline-start: 0;
+            text-align: center;
+            font-weight: 800;
+            white-space: nowrap;
+            width: 4.5rem;
+        }
+        .training-schedule-table thead th:first-child { z-index: 2; }
+        .training-schedule-table tbody th {
+            z-index: 1;
+            background-color: var(--bg-color);
+        }
+        .training-schedule-table .meal-cell {
+            background-color: #FDF3D4;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 0.5em;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .animate-float, .animate-bounce-in, .pb-card { animation: none; transition: none; }
         }
@@ -540,7 +597,7 @@
                     <img src="/training/training1-administrative-map.jpg" width="917" height="900" loading="lazy" alt="台灣縣市行政區地圖（含馬祖、金門、澎湖、綠島、蘭嶼）" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
                 </a>
             </figure>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div>
                     <div style="position: relative; width: 100%; padding-top: 56.25%; border: 2px solid #3E3A39; border-radius: 12px; overflow: hidden; background: #000;">
                         <iframe src="https://www.youtube-nocookie.com/embed/6yB9e3ddVqQ" title="【Unanasi屋娜娜西的搖擺】2026 GMA SHOWCASE Live – TBT泰武古謠傳唱" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"></iframe>
@@ -553,6 +610,138 @@
                     </div>
                     <p class="text-sm font-bold mt-2"><a class="underline" href="https://www.youtube.com/watch?v=O--VA6Y8byQ" target="_blank" rel="noopener noreferrer">【Sukai lja 祢的話語】Official MV – TBT 泰武古謠傳唱</a></p>
                 </div>
+            </div>
+
+            <h4 id="training1-schedule-heading" class="font-bold text-lg mb-2">宣道會基蔭堂 2027 年 3 月 26–29 日台灣屏東縣牡丹鄉石門教會短宣行程表</h4>
+            <p class="text-xs font-bold mb-2 sm:hidden">左右滑動可查看完整四日行程表</p>
+            <div tabindex="0" role="region" aria-labelledby="training1-schedule-heading" class="training-table-wrap mb-3">
+                <table class="training-schedule-table">
+                    <caption class="sr-only">宣道會基蔭堂 2027 年 3 月 26 至 29 日台灣屏東縣牡丹鄉石門教會短宣行程表（20261209 稿）</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">日期</th>
+                            <th scope="col">3 月 26 日(五)</th>
+                            <th scope="col">3 月 27 日(六)</th>
+                            <th scope="col">3 月 28 日(日)</th>
+                            <th scope="col">3 月 29 日(一)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">早上</th>
+                            <td>香港—台灣<br>高雄國際機場<br>預算 10:30–11:45</td>
+                            <td>9:00 兒童日營<br>上午場</td>
+                            <td>9:00 主日崇拜</td>
+                            <td>10:00 短宣分享會</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">12:00</th>
+                            <td colspan="4" class="meal-cell">午餐</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">下午</th>
+                            <td>1:00–3:00<br>搭車往屏東縣牡丹鄉石門村安頓<br>4:00 行程簡介・禱告</td>
+                            <td>午休<br>1:30 下午場<br>4:00</td>
+                            <td>排灣族文化體驗－古英勇長老</td>
+                            <td>搭車往高雄機場</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">6:00</th>
+                            <td colspan="4" class="meal-cell">晚餐</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">晚上</th>
+                            <td>預備兒童日營內容</td>
+                            <td>文化活動</td>
+                            <td>生活體驗</td>
+                            <td>預算 7:30 航班回港<br>高雄—香港</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <span class="text-xs font-bold">20261209 稿</span>
+                <a href="/training/training1-schedule-20261209.pdf" target="_blank" rel="noopener noreferrer" class="pb-btn bg-[var(--yellow)] inline-block px-4 py-1.5 text-sm">📄 開啟行程表 PDF</a>
+            </div>
+
+            <h4 class="font-bold text-lg mb-2">石門教會禮堂環境</h4>
+            <figure class="text-center mb-3 sm:mb-4">
+                <a href="/training/training1-church-stage.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="/training/training1-church-stage.jpg" width="1024" height="457" loading="lazy" alt="石門教會禮堂講台與十字架全景" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                </a>
+            </figure>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+                <figure class="text-center">
+                    <a href="/training/training1-church-pews-left.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-church-pews-left.jpg" width="457" height="1024" loading="lazy" alt="石門教會禮堂左側長椅與講台" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-church-pews-right.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-church-pews-right.jpg" width="457" height="1024" loading="lazy" alt="石門教會禮堂右側長椅與投影幕" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-church-seating.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-church-seating.jpg" width="457" height="1024" loading="lazy" alt="石門教會禮堂座位區" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-church-creed.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-church-creed.jpg" width="457" height="1024" loading="lazy" alt="石門教會禮堂排灣語與中文使徒信經掛牌" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+            </div>
+
+            <h4 class="font-bold text-lg mb-2">屏東縣牡丹鄉石門國民小學場地（校門、操場及風雨球場）</h4>
+            <div class="grid grid-cols-1 gap-3 sm:gap-4 mb-3 sm:mb-4">
+                <figure class="text-center">
+                    <a href="/training/training1-school-gate-wall.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-gate-wall.jpg" width="1024" height="457" loading="lazy" alt="屏東縣牡丹鄉石門國民小學校門石牆" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-school-playground.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-playground.jpg" width="1024" height="457" loading="lazy" alt="石門國小操場跑道與司令台" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-school-court-wide.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-court-wide.jpg" width="1024" height="457" loading="lazy" alt="石門國小風雨球場全景" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                <figure class="text-center">
+                    <a href="/training/training1-school-gate-pillar.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-gate-pillar.jpg" width="457" height="1024" loading="lazy" alt="屏東縣牡丹鄉石門國民小學校門石柱" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-school-court-1.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-court-1.jpg" width="457" height="1024" loading="lazy" alt="石門國小風雨球場外觀與招牌（一）" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-school-court-2.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-court-2.jpg" width="457" height="1024" loading="lazy" alt="石門國小風雨球場外觀與招牌（二）" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-school-court-3.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-court-3.jpg" width="457" height="1024" loading="lazy" alt="石門國小風雨球場籃球架與場地" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-school-court-4.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-court-4.jpg" width="457" height="1024" loading="lazy" alt="石門國小風雨球場側景" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
+                <figure class="text-center">
+                    <a href="/training/training1-school-court-5.jpg" target="_blank" rel="noopener noreferrer">
+                        <img src="/training/training1-school-court-5.jpg" width="457" height="1024" loading="lazy" alt="石門國小風雨球場入口側景" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
+                    </a>
+                </figure>
             </div>
         </div>
         <div class="pb-card">
