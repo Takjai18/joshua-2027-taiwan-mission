@@ -342,8 +342,80 @@
             border-radius: 4px;
         }
 
+        .role-row {
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            background: var(--bg-color);
+        }
+        .role-row > summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-height: 44px;
+            padding: 0.55rem 0.9rem;
+            font-weight: 800;
+        }
+        .role-row > summary::-webkit-details-marker { display: none; }
+        .role-row > summary::after {
+            content: "▾";
+            flex: none;
+            transition: transform 0.15s ease;
+        }
+        .role-row[open] > summary::after { transform: rotate(180deg); }
+        .role-row > summary:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+            border-radius: 13px;
+        }
+        .role-name { flex: none; }
+        .role-picked {
+            flex: 1;
+            min-width: 0;
+            text-align: right;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+        .role-picked.is-empty { opacity: 0.55; }
+        .role-members {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0;
+            min-width: 0;
+            border: 0;
+            padding: 0 0.9rem 0.8rem;
+        }
+        .role-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 44px;
+            padding: 0.25rem 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 9999px;
+            background: white;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .role-chip:has(input:checked) { background: var(--green); }
+        .role-chip:has(input:disabled) { opacity: 0.6; cursor: progress; }
+        .role-chip input {
+            accent-color: #3E3A39;
+            inline-size: 1.1em;
+            aspect-ratio: 1;
+            margin: 0;
+            cursor: pointer;
+        }
+        .role-chip:has(input:focus-visible) {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .animate-float, .animate-bounce-in, .pb-card, #training figure a img { animation: none; transition: none; }
+            .animate-float, .animate-bounce-in, .pb-card, #training figure a img, .role-row > summary::after { animation: none; transition: none; }
         }
     </style>
 </head>
@@ -879,6 +951,23 @@
                     <img src="/training/training1-team-roles.jpg" width="1200" height="1600" loading="lazy" alt="第一次訓練筆記：隊員分工" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
                 </a>
             </figure>
+
+            <div id="team-roles" class="mt-6">
+                <h4 id="team-roles-heading" class="font-bold text-lg mb-1">隊員分工・負責團友</h4>
+                <p class="text-xs font-bold mb-3">按職位打開，剝選負責嘅團友。剝完即刻儲存，全隊都見到。團友名單來自約書亞網站點名。</p>
+                <div class="soft-box mb-3 text-sm font-bold">
+                    <p>總領隊：鍾牧師</p>
+                    <p>領隊：邱明德（德仔）</p>
+                </div>
+                <div id="team-roles-list" class="space-y-2" role="group" aria-labelledby="team-roles-heading">
+                    <p class="text-sm font-bold">載入中…</p>
+                </div>
+                <p id="team-roles-status" class="text-xs font-bold mt-2 min-h-[1rem]" role="status" aria-live="polite"></p>
+                <details class="role-row mt-3">
+                    <summary><span class="role-name">按團友查看</span><span class="role-picked"></span></summary>
+                    <ul id="team-roles-by-member" class="px-4 pb-3 space-y-1 text-sm"></ul>
+                </details>
+            </div>
         </div>
         <div class="pb-card">
             <h3 class="text-xl font-extrabold mb-3 border-b-2 border-dashed border-[#3E3A39] pb-2">第二次訓練</h3>
@@ -1368,6 +1457,156 @@
             });
         }
 
+        function initTeamRoles() {
+            const list = document.getElementById("team-roles-list");
+            const statusEl = document.getElementById("team-roles-status");
+            const byMember = document.getElementById("team-roles-by-member");
+            if (!list || !statusEl) return;
+
+            let state = { roles: [], members: [], assignments: {} };
+            let builtKey = "";
+
+            function pickedFor(roleId) {
+                const names = state.assignments[roleId];
+                return Array.isArray(names) ? names : [];
+            }
+
+            function build() {
+                const openRoles = new Set();
+                list.querySelectorAll("details[open][data-role]").forEach(function (row) {
+                    openRoles.add(row.dataset.role);
+                });
+                list.replaceChildren();
+                state.roles.forEach(function (role) {
+                    const row = document.createElement("details");
+                    row.className = "role-row";
+                    row.dataset.role = role.id;
+                    if (openRoles.has(role.id)) row.open = true;
+
+                    const summary = document.createElement("summary");
+                    const name = document.createElement("span");
+                    name.className = "role-name";
+                    name.textContent = role.label;
+                    const picked = document.createElement("span");
+                    picked.className = "role-picked";
+                    summary.append(name, picked);
+
+                    const fieldset = document.createElement("fieldset");
+                    fieldset.className = "role-members";
+                    const legend = document.createElement("legend");
+                    legend.className = "sr-only";
+                    legend.textContent = role.label + " 負責團友";
+                    fieldset.append(legend);
+                    state.members.forEach(function (member) {
+                        const label = document.createElement("label");
+                        label.className = "role-chip";
+                        const box = document.createElement("input");
+                        box.type = "checkbox";
+                        box.value = member;
+                        const text = document.createElement("span");
+                        text.textContent = member;
+                        label.append(box, text);
+                        fieldset.append(label);
+                    });
+
+                    row.append(summary, fieldset);
+                    list.append(row);
+                });
+                builtKey = state.roles.map(function (r) { return r.id; }).join("|") + "#" + state.members.join("|");
+            }
+
+            function updateView() {
+                list.querySelectorAll("details[data-role]").forEach(function (row) {
+                    const picked = pickedFor(row.dataset.role);
+                    const summaryText = row.querySelector(".role-picked");
+                    summaryText.textContent = picked.length ? picked.join("、") : "未分配";
+                    summaryText.classList.toggle("is-empty", !picked.length);
+                    row.querySelectorAll("input[type='checkbox']").forEach(function (box) {
+                        box.checked = picked.indexOf(box.value) !== -1;
+                    });
+                });
+                if (!byMember) return;
+                byMember.replaceChildren();
+                state.members.forEach(function (member) {
+                    const roles = state.roles
+                        .filter(function (role) { return pickedFor(role.id).indexOf(member) !== -1; })
+                        .map(function (role) { return role.label; });
+                    const li = document.createElement("li");
+                    const who = document.createElement("span");
+                    who.className = "font-extrabold";
+                    who.textContent = member + "：";
+                    li.append(who, document.createTextNode(roles.length ? roles.join("、") : "未分配"));
+                    if (!roles.length) li.className = "opacity-60";
+                    byMember.append(li);
+                });
+            }
+
+            function apply(data) {
+                state = {
+                    roles: Array.isArray(data.roles) ? data.roles : [],
+                    members: Array.isArray(data.members) ? data.members : [],
+                    assignments: data.assignments && typeof data.assignments === "object" ? data.assignments : {}
+                };
+                const key = state.roles.map(function (r) { return r.id; }).join("|") + "#" + state.members.join("|");
+                if (key !== builtKey) build();
+                updateView();
+            }
+
+            function errorText(data, fallback) {
+                const msg = data && typeof data.error === "string" ? data.error.trim() : "";
+                return msg && msg.length <= 40 ? msg : fallback;
+            }
+
+            async function load() {
+                try {
+                    const response = await fetch("/api/roles", { headers: { accept: "application/json" } });
+                    const data = await response.json().catch(function () { return null; });
+                    if (!response.ok || !data || !Array.isArray(data.roles)) {
+                        list.replaceChildren();
+                        statusEl.textContent = errorText(data, "暫時載入唔到分工，請稍後再試");
+                        return;
+                    }
+                    apply(data);
+                    statusEl.textContent = data.source === "fallback" ? "暫時連唔到約書亞網站，先用備用名單。" : "";
+                } catch (err) {
+                    list.replaceChildren();
+                    statusEl.textContent = "暫時載入唔到分工，請稍後再試";
+                }
+            }
+
+            list.addEventListener("change", async function (event) {
+                const box = event.target;
+                if (!(box instanceof HTMLInputElement) || box.type !== "checkbox") return;
+                const row = box.closest("details[data-role]");
+                if (!row) return;
+                const checked = box.checked;
+                box.disabled = true;
+                statusEl.textContent = "儲存緊…";
+                try {
+                    const response = await fetch("/api/roles", {
+                        method: "POST",
+                        headers: { "content-type": "application/json" },
+                        body: JSON.stringify({ role: row.dataset.role, name: box.value, checked: checked })
+                    });
+                    const data = await response.json().catch(function () { return null; });
+                    if (!response.ok || !data || !Array.isArray(data.roles)) {
+                        box.checked = !checked;
+                        statusEl.textContent = errorText(data, "儲存唔到") + "，請再試";
+                        return;
+                    }
+                    apply(data);
+                    statusEl.textContent = "已儲存";
+                } catch (err) {
+                    box.checked = !checked;
+                    statusEl.textContent = "儲存唔到，請再試";
+                } finally {
+                    box.disabled = false;
+                }
+            });
+
+            load();
+        }
+
         document.addEventListener("DOMContentLoaded", function () {
             openTab({ currentTarget: document.getElementById("defaultOpen") }, "day1");
             document.querySelectorAll("#todo-list input[type='checkbox']").forEach(function (box) {
@@ -1380,6 +1619,7 @@
             });
             renderTodoProgress();
             initTrainingLightbox();
+            initTeamRoles();
             if (window.applySiteContent) window.applySiteContent();
         });
     </script>

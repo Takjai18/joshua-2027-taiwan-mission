@@ -10,6 +10,26 @@ const MAX_PER_HOUR = 5;
 const MAX_ROWS = 300;
 const MAX_LOGINS = 8;
 
+const ROSTER_URL = "https://kyc-joshua.pages.dev/api/rollcall";
+const FALLBACK_MEMBERS = [
+  "Helen", "Hollander", "德仔", "心穎", "志烽", "念祈", "樂程", "樂迎",
+  "樂遙", "永豪", "淳晞", "籽禧", "釓銘", "雋雋", "靖嵐", "駿諾",
+];
+const ROLES = [
+  { id: "finance-treasurer", label: "財務・司庫" },
+  { id: "finance-accounts", label: "財務・司數" },
+  { id: "medical", label: "醫療" },
+  { id: "worship", label: "音樂、敬拜" },
+  { id: "bible", label: "聖經" },
+  { id: "photo", label: "攝影" },
+  { id: "meals", label: "膳食" },
+  { id: "logistics", label: "總務" },
+  { id: "secretary", label: "文書（記錄）" },
+  { id: "crafts", label: "美勞、手工" },
+  { id: "games", label: "遊戲" },
+];
+const ROLE_IDS = new Set(ROLES.map((role) => role.id));
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -36,6 +56,8 @@ export default {
       await env.DB.prepare("DELETE FROM expectations WHERE id = ?").bind(Number(expectationId[1])).run();
       return json({ ok: true });
     }
+    if (url.pathname === "/api/roles" && request.method === "GET") return getRoles(env);
+    if (url.pathname === "/api/roles" && request.method === "POST") return toggleRole(request, env);
     if (url.pathname.startsWith("/api/")) return json({ error: "不支援這個動作" }, 405);
     return env.ASSETS.fetch(request);
   },
@@ -49,6 +71,80 @@ async function getContent(env) {
   } catch {
     return json({ content: DEFAULT_CONTENT, updatedAt: null });
   }
+}
+
+async function fetchMembers() {
+  try {
+    const date = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    const response = await fetch(`${ROSTER_URL}?date=${date}`, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!response.ok) throw new Error("roster unavailable");
+    const data = await response.json();
+    const names = (Array.isArray(data?.members) ? data.members : [])
+      .map((member) => clean(member?.name))
+      .filter((name) => name && name.length <= MAX_NAME);
+    if (names.length) return { members: [...new Set(names)], source: "kyc-joshua" };
+  } catch (err) {
+    console.log(JSON.stringify({ event: "roster_fetch_failed", message: String(err?.message || err) }));
+  }
+  return { members: FALLBACK_MEMBERS, source: "fallback" };
+}
+
+async function getRoles(env, prefetched) {
+  try {
+    const [roster, rows] = await Promise.all([
+      prefetched || fetchMembers(),
+      env.DB.prepare("SELECT role_id, member_name FROM role_assignments ORDER BY created_at, member_name").all(),
+    ]);
+    const assignments = {};
+    const assigned = new Set();
+    for (const row of rows.results ?? []) {
+      if (!ROLE_IDS.has(row.role_id)) continue;
+      (assignments[row.role_id] ??= []).push(row.member_name);
+      assigned.add(row.member_name);
+    }
+    const extra = [...assigned].filter((name) => !roster.members.includes(name));
+    return json({ roles: ROLES, members: [...roster.members, ...extra], assignments, source: roster.source });
+  } catch (err) {
+    console.log(JSON.stringify({ event: "roles_load_failed", message: String(err?.message || err) }));
+    return json({ error: "暫時載入唔到分工" }, 503);
+  }
+}
+
+async function toggleRole(request, env) {
+  const payload = await readJson(request, 1000);
+  if (payload.error) return payload.error;
+  const data = payload.value || {};
+  const role = typeof data.role === "string" ? data.role : "";
+  const name = clean(data.name);
+  const checked = data.checked === true;
+  if (!ROLE_IDS.has(role)) return json({ error: "冇呢個職位" }, 400);
+  if (!name || name.length > MAX_NAME) return json({ error: "冇呢位團友" }, 400);
+
+  const roster = await fetchMembers();
+  try {
+    if (checked) {
+      if (!roster.members.includes(name) && !FALLBACK_MEMBERS.includes(name)) {
+        return json({ error: "冇呢位團友" }, 400);
+      }
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO role_assignments (role_id, member_name, created_at) VALUES (?, ?, ?)"
+      ).bind(role, name, new Date().toISOString()).run();
+    } else {
+      await env.DB.prepare("DELETE FROM role_assignments WHERE role_id = ? AND member_name = ?").bind(role, name).run();
+    }
+  } catch (err) {
+    console.log(JSON.stringify({ event: "role_save_failed", message: String(err?.message || err) }));
+    return json({ error: "暫時儲存唔到" }, 503);
+  }
+  return getRoles(env, roster);
 }
 
 async function adminPage(request, env) {
