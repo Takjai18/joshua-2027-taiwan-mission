@@ -33,10 +33,14 @@
             background-color: var(--bg-color);
             color: var(--border-color);
             line-height: 1.6;
+            padding-top: calc(var(--nav-offset) + 0.75rem);
         }
 
         :root { --nav-offset: 8.75rem; }
         @media (min-width: 640px) {
+            :root { --nav-offset: 7rem; }
+        }
+        @media (min-width: 900px) {
             :root { --nav-offset: 4.5rem; }
         }
 
@@ -482,7 +486,7 @@
         }
     </style>
 </head>
-<body class="pt-32 sm:pt-20 pb-10 px-4 md:px-8 max-w-3xl mx-auto">
+<body class="pb-10 px-4 md:px-8 max-w-3xl mx-auto">
 
     <nav class="fixed top-0 left-0 w-full bg-[#FFFCF6]/95 backdrop-blur border-b z-50 px-4 py-3" style="border-bottom: 3px solid #3E3A39;">
         <div class="max-w-3xl mx-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -494,6 +498,7 @@
                 <a href="#prep" class="pb-btn bg-[var(--green)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">準備</a>
                 <a href="#training" class="pb-btn bg-[var(--yellow)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">訓練</a>
                 <a href="#service-roles" class="pb-btn bg-[var(--green)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">分工</a>
+                <a href="#photos" class="pb-btn bg-[var(--blue)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">相片</a>
                 <a href="#prayer" class="pb-btn bg-[var(--pink)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">禱告</a>
                 <a href="/expectations" class="pb-btn bg-[var(--yellow)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">期望</a>
                 <a href="#notes" class="pb-btn bg-[var(--blue)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">須知</a>
@@ -1112,6 +1117,14 @@
                     <ul id="team-roles-by-member" class="px-4 pb-3 space-y-1 text-sm"></ul>
                 </details>
             </div>
+        </div>
+    </section>
+
+    <section id="photos" class="mb-12">
+        <h2 class="text-2xl font-extrabold mb-4">📷 相片</h2>
+        <div class="pb-card">
+            <p class="text-sm font-bold mb-4">訓練同旅程嘅相片放喺 Google Drive。之後有新相會加落去，可以隨時翻睇。</p>
+            <a href="https://drive.google.com/drive/folders/1U_bxnmNQHhxN_OCYVADDUihx2eRV_ZMZ?usp=sharing" target="_blank" rel="noopener noreferrer" class="pb-btn bg-[var(--yellow)] inline-block px-6 py-2 text-lg">📷 開啟相片資料夾</a>
         </div>
     </section>
 
