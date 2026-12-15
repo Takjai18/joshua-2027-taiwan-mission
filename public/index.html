@@ -245,6 +245,69 @@
             letter-spacing: 0.5em;
         }
 
+        .service-role-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .service-role-table th,
+        .service-role-table td {
+            border-right: 1.5px solid var(--border-color);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 0.65rem 0.85rem;
+            vertical-align: top;
+            text-align: left;
+        }
+        .service-role-table tr > :last-child { border-right: 0; }
+        .service-role-table tbody tr:last-child > * { border-bottom: 0; }
+        .service-role-table thead th {
+            background-color: var(--green);
+            font-weight: 800;
+            text-align: center;
+        }
+        .service-role-table tbody th {
+            position: sticky;
+            inset-inline-start: 0;
+            z-index: 1;
+            background-color: var(--bg-color);
+            font-weight: 800;
+            white-space: nowrap;
+            width: 8.5rem;
+        }
+        .service-role-table td.is-empty { opacity: 0.55; }
+        @container (width < 28rem) {
+            .service-role-table,
+            .service-role-table thead,
+            .service-role-table tbody,
+            .service-role-table tr,
+            .service-role-table th,
+            .service-role-table td { display: block; }
+            .service-role-table thead { display: none; }
+            .service-role-table tr {
+                border-bottom: 1.5px solid var(--border-color);
+            }
+            .service-role-table tbody tr:last-child { border-bottom: 0; }
+            .service-role-table tbody th,
+            .service-role-table tbody td {
+                width: auto;
+                border-right: 0;
+                border-bottom: 0;
+                white-space: normal;
+            }
+            .service-role-table tbody th {
+                position: static;
+                inset-inline-start: auto;
+                padding-bottom: 0.15rem;
+            }
+            .service-role-table tbody td { padding-top: 0.15rem; }
+            .service-role-table tbody td::before {
+                content: "負責：";
+                font-weight: 800;
+            }
+        }
+
         #training figure a {
             display: block;
             cursor: zoom-in;
@@ -430,6 +493,7 @@
                 <a href="#itinerary" class="pb-btn bg-[var(--yellow)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">行程</a>
                 <a href="#prep" class="pb-btn bg-[var(--green)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">準備</a>
                 <a href="#training" class="pb-btn bg-[var(--yellow)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">訓練</a>
+                <a href="#service-roles" class="pb-btn bg-[var(--green)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">分工</a>
                 <a href="#prayer" class="pb-btn bg-[var(--pink)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">禱告</a>
                 <a href="/expectations" class="pb-btn bg-[var(--yellow)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">期望</a>
                 <a href="#notes" class="pb-btn bg-[var(--blue)] px-2.5 sm:px-3 py-1 text-sm whitespace-nowrap">須知</a>
@@ -945,29 +1009,13 @@
                 </a>
             </figure>
 
-            <h4 class="font-bold text-lg mb-2">隊員分工</h4>
+            <h4 class="font-bold text-lg mb-2">隊員分工筆記</h4>
             <figure class="text-center max-w-md mx-auto">
                 <a href="/training/training1-team-roles.jpg" target="_blank" rel="noopener noreferrer">
                     <img src="/training/training1-team-roles.jpg" width="1200" height="1600" loading="lazy" alt="第一次訓練筆記：隊員分工" class="mx-auto w-full h-auto bg-white" style="border: 2px solid #3E3A39; border-radius: 12px;">
                 </a>
             </figure>
-
-            <div id="team-roles" class="mt-6">
-                <h4 id="team-roles-heading" class="font-bold text-lg mb-1">隊員分工・負責團友</h4>
-                <p class="text-xs font-bold mb-3">按職位打開，剝選負責嘅團友。剝完即刻儲存，全隊都見到。團友名單來自約書亞網站點名。</p>
-                <div class="soft-box mb-3 text-sm font-bold">
-                    <p>總領隊：鍾牧師</p>
-                    <p>領隊：邱明德（德仔）</p>
-                </div>
-                <div id="team-roles-list" class="space-y-2" role="group" aria-labelledby="team-roles-heading">
-                    <p class="text-sm font-bold">載入中…</p>
-                </div>
-                <p id="team-roles-status" class="text-xs font-bold mt-2 min-h-[1rem]" role="status" aria-live="polite"></p>
-                <details class="role-row mt-3">
-                    <summary><span class="role-name">按團友查看</span><span class="role-picked"></span></summary>
-                    <ul id="team-roles-by-member" class="px-4 pb-3 space-y-1 text-sm"></ul>
-                </details>
-            </div>
+            <p class="text-sm font-bold mt-3">崗位表已獨立成 <a class="underline" href="#service-roles">事奉人員分工</a>。</p>
         </div>
         <div class="pb-card">
             <h3 class="text-xl font-extrabold mb-3 border-b-2 border-dashed border-[#3E3A39] pb-2">第二次訓練</h3>
@@ -980,6 +1028,90 @@
         <div class="pb-card">
             <h3 class="text-xl font-extrabold mb-3 border-b-2 border-dashed border-[#3E3A39] pb-2">第四次訓練</h3>
             <p class="text-sm font-bold">內容待補</p>
+        </div>
+    </section>
+
+    <section id="service-roles" class="mb-12">
+        <h2 id="service-roles-heading" class="text-2xl font-extrabold mb-4">🤝 事奉人員分工</h2>
+        <div class="pb-card">
+            <p class="text-sm font-bold mb-4">跟第一次訓練筆記「隊員分工」。總領隊同領隊已定。其餘崗位剔選負責團友，剔完即刻更新上面張表，全隊都見到。團友名單來自約書亞網站點名。</p>
+            <div tabindex="0" role="region" aria-labelledby="service-roles-heading" class="training-table-wrap mb-6">
+                <table class="service-role-table">
+                    <caption class="sr-only">事奉人員分工表。崗位同負責團友。</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">崗位</th>
+                            <th scope="col">負責</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">總領隊</th>
+                            <td>鍾牧師</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">領隊</th>
+                            <td>邱明德（德仔）</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">財務・司庫</th>
+                            <td data-role-assignee="finance-treasurer" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">財務・司數</th>
+                            <td data-role-assignee="finance-accounts" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">醫療</th>
+                            <td data-role-assignee="medical" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">音樂、敬拜</th>
+                            <td data-role-assignee="worship" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">聖經</th>
+                            <td data-role-assignee="bible" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">攝影</th>
+                            <td data-role-assignee="photo" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">膳食</th>
+                            <td data-role-assignee="meals" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">總務</th>
+                            <td data-role-assignee="logistics" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">文書（記錄）</th>
+                            <td data-role-assignee="secretary" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">美勞、手工</th>
+                            <td data-role-assignee="crafts" class="is-empty">未分配</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">遊戲</th>
+                            <td data-role-assignee="games" class="is-empty">未分配</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="team-roles">
+                <h3 id="team-roles-heading" class="font-bold text-lg mb-1">剔選負責團友</h3>
+                <p class="text-xs font-bold mb-3">按崗位打開，剔選負責嘅團友。剔完即刻儲存。</p>
+                <div id="team-roles-list" class="space-y-2" role="group" aria-labelledby="team-roles-heading">
+                    <p class="text-sm font-bold">載入中…</p>
+                </div>
+                <p id="team-roles-status" class="text-xs font-bold mt-2 min-h-[1rem]" role="status" aria-live="polite"></p>
+                <details class="role-row mt-3">
+                    <summary><span class="role-name">按團友查看</span><span class="role-picked"></span></summary>
+                    <ul id="team-roles-by-member" class="px-4 pb-3 space-y-1 text-sm"></ul>
+                </details>
+            </div>
         </div>
     </section>
 
@@ -1524,6 +1656,11 @@
                     row.querySelectorAll("input[type='checkbox']").forEach(function (box) {
                         box.checked = picked.indexOf(box.value) !== -1;
                     });
+                });
+                document.querySelectorAll("[data-role-assignee]").forEach(function (cell) {
+                    const picked = pickedFor(cell.dataset.roleAssignee);
+                    cell.textContent = picked.length ? picked.join("、") : "未分配";
+                    cell.classList.toggle("is-empty", !picked.length);
                 });
                 if (!byMember) return;
                 byMember.replaceChildren();
